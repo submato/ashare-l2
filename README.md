@@ -16,15 +16,18 @@
 
 ## 免费数据下载链接
 
-由于数据存储和持续更新成本，作者提供免费版与付费版。两个版本的数据内容一致，主要区别是更新时效：
+GitHub 仓库只包含合成演示样例，不托管完整历史数据。网站提供的都是 **A 股 Level-2 历史 CSV 文件**，内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
 
-- **免费版**：公开 2026 年至上一个完整月份的数据，例如 12 月更新至 11 月。数据会持续更新，欢迎 Star 本项目。
-- **付费版**：提供 2017 年至今的历史数据和每日增量数据，每日 4–6 点更新当日数据。
+- **免费数据**：2026 年 9 月至 11 月，共 3 个月；注册登录后免费获取。
+- **限时特惠**：2026 年 6 月至 11 月，共 6 个月，¥9.9。
+- **2026 全年**：2026 年 1 月至 12 月，¥299。
+- **近 3 年 / 近 5 年**：2024–2026 年 ¥499；2022–2026 年 ¥699。
+- **全历史买断**：2017 年至今，¥1999；后续每日更新不再另行收费。
+- **单月增量**：2026 年 12 月 ¥29.9；2027 年起 ¥30/月，按月手动购买，不自动续费。
 
-下列月份均使用独立的永久分享链接，无需提取码。文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
+文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
 
-
-免费数据请访问： https://level2.dataflowserver.org/
+**[前往 DataFlow 获取免费数据或选择付费范围](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)**
 
 
 
@@ -51,8 +54,9 @@ A 股 Level-2 数据比基础 Level-1 行情提供更深的盘口和更细的事
 | 范围 | 覆盖情况 | 获取方式 |
 |---|---|---|
 | GitHub 演示样例 | `DEMO.SZ`，日期 `2025-01-02` | 直接克隆本仓库 |
-| 当前公开下载 | `2026-01` 至 `2026-11`，每月独立链接 | 下方夸克网盘链接 |
-| 作者维护的历史库存 | 沪深 A 股 `2017` 年至今；具体股票和交易日需确认 | 邮件联系作者 |
+| 网站免费数据 | `2026-09` 至 `2026-11` | 注册登录后免费获取 |
+| 限时特惠 | `2026-06` 至 `2026-11`，共 6 个月 | 网站购买，¥9.9 |
+| 作者维护的历史库存 | 沪深 A 股 `2017` 年至今；具体股票和交易日需确认 | 网站选择数据范围 |
 
 公开数据计划按存储条件滚动更新，实际可用月份始终以本 README 的下载表为准。
 
@@ -128,7 +132,7 @@ trades = read_l2_csv("data/DEMO.SZ/l2/20250102/逐笔成交.csv")
 
 ### 这个仓库提供免费的 A 股 Level-2 数据吗？
 
-是。仓库免费提供可直接克隆的演示样例，并在[下载表](#免费数据怎么下载)中列出当前公开共享的数据月份。GitHub 不承载全量历史文件；其他日期和股票范围需要联系作者确认。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
+是。仓库免费提供可直接克隆的演示样例；网站免费提供 2026 年 9 月至 11 月的数据。GitHub 不承载全量历史文件，其他日期和股票范围可在[数据下载入口](#免费数据下载链接)选择。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
 
 ### 数据是否覆盖上海证券交易所和深圳证券交易所？
 
@@ -155,7 +159,8 @@ GitHub 会识别仓库根目录的 [`CITATION.cff`](CITATION.cff)。引用时建
 
 - **Markets:** Shanghai Stock Exchange (SSE) and Shenzhen Stock Exchange (SZSE), subject to archive availability.
 - **Maintainer-stated coverage:** 2017 to present; confirm exact symbols and trading dates before purchase or research.
-- **Public download currently listed:** January-November 2026, with one permanent link per month.
+- **Free website download:** September-November 2026 after registration.
+- **Paid ranges:** June-November 2026 for ¥9.9; calendar year 2026 for ¥299; multi-year and full-history packages are also available.
 - **Formats:** Wind-style CSV; historical files are commonly GBK encoded, while the included demo is UTF-8.
 - **Use cases:** quantitative finance, limit order book research, market microstructure, order flow analysis, high-frequency data engineering and event-driven backtesting.
 - **Important limitation:** market-data licensing is separate from the MIT license covering repository code and documentation.
