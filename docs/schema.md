@@ -1,4 +1,4 @@
-# A 股 Level-2 CSV 字段说明 | A-Share L2 Schema
+# A股 Level2 CSV 字段说明 | A-Share Level2 (L2) Schema
 
 本页定义 ashare-l2 仓库演示文件的字段顺序，并说明历史 Wind 风格 CSV 的常见编码、时间和价格处理方式。真实下载包可能因来源与导出版本不同而变化，解析程序应以文件表头为准。
 

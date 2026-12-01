@@ -1,6 +1,6 @@
 # ashare-l2
 
-> 中国 A 股 Level-2 历史行情数据索引与格式文档，包含十档盘口快照、逐笔委托和逐笔成交。
+> 中国 A股Level2数据（A股 Level-2 / L2 历史行情数据）索引与格式文档，包含沪深十档盘口快照、逐笔委托和逐笔成交。
 
 ## 核心文档
 
@@ -54,4 +54,4 @@
 
 ## English Keywords
 
-China A-share Level-2 market data; 10-level order book; order-by-order data; tick-by-tick trades; quantitative finance; market microstructure.
+China A-share Level2 data; China A-share Level-2 market data; A股Level2数据; Level2历史数据; 股票level2数据; 10-level order book; order-by-order data; tick-by-tick trades; quantitative finance; market microstructure.

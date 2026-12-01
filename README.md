@@ -1,14 +1,14 @@
-# A 股 Level-2 历史行情数据
+# A股 Level2 历史行情数据 | A股Level2数据索引与下载（ashare-l2）
 
 [![License: MIT](https://img.shields.io/badge/code%20%26%20docs-MIT-2ea44f.svg)](LICENSE)
 [![Data Format](https://img.shields.io/badge/data-CSV-0969da.svg)](docs/schema.md)
 [![Markets](https://img.shields.io/badge/markets-SSE%20%7C%20SZSE-d1242f.svg)](#数据集包含什么)
 
-**ashare-l2 是中国 A 股 Level-2 历史行情数据的公开索引与格式样例**，覆盖沪深市场十档盘口快照、逐笔委托和逐笔成交 CSV，适合量化研究、市场微观结构分析、订单流研究与回测数据准备。
+**ashare-l2 是中国 A股Level2数据（A股 Level-2 / L2 历史行情数据）的公开索引、字段规范与演示样例仓库**，覆盖沪深A股十档盘口快照、逐笔委托（Order-by-Order）和逐笔成交（Tick-by-Tick）CSV，适用于量化交易研究、高频因子挖掘、市场微观结构分析、订单簿与订单流研究以及论文实证回测。
 
-**如果你的分钟级的策略可能没效果，回撤数据也不好，不妨来试试level2 数据**
+**如果你的分钟级策略没效果、回撤数据也不好，不妨来试试 A股 Level2 逐笔与十档数据。**
 
-> English: ashare-l2 is an index and schema reference for China A-share Level-2 market data, including 10-level order book snapshots, order-by-order events and tick-by-tick trades.
+> English: `ashare-l2` is an open index, schema reference, and sample dataset for China A-share Level2 (Level-2 / L2) historical market data, including 10-level limit order book snapshots, order-by-order events, and tick-by-tick trades for SSE and SZSE.
 
 [数据下载](#免费数据下载链接) · [字段说明](docs/schema.md) · [数据卡](docs/data-card.md) · [Python 读取示例](#如何读取-csv) · [常见问题](#常见问题) · [英文简介](#english-summary)
 
@@ -16,7 +16,7 @@
 
 ## 免费数据下载链接
 
-GitHub 仓库只包含合成演示样例，不托管完整历史数据。网站提供的都是 **A 股 Level-2 历史 CSV 文件**，内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
+GitHub 仓库只包含合成演示样例，不托管完整历史数据。网站提供的都是 **A股 Level2 历史数据（股票 Level2 / L2 历史 CSV 文件）**，内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
 
 - **免费数据**：2026 年 9 月至 11 月，共 3 个月；注册登录后免费获取。
 - **限时特惠**：2026 年 6 月至 11 月，共 6 个月，¥9.9。
@@ -130,9 +130,9 @@ trades = read_l2_csv("data/DEMO.SZ/l2/20250102/逐笔成交.csv")
 
 ## 常见问题
 
-### 这个仓库提供免费的 A 股 Level-2 数据吗？
+### 这个仓库提供免费的 A股 Level2 数据吗？
 
-是。仓库免费提供可直接克隆的演示样例；网站免费提供 2026 年 9 月至 11 月的数据。GitHub 不承载全量历史文件，其他日期和股票范围可在[数据下载入口](#免费数据下载链接)选择。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
+是。仓库免费提供可直接克隆的演示样例；网站免费提供 2026 年 9 月至 11 月的 A股 Level2 历史数据。GitHub 不承载全量历史文件，其他日期和股票范围可在[数据下载入口](#免费数据下载链接)选择。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
 
 ### 数据是否覆盖上海证券交易所和深圳证券交易所？
 
@@ -155,7 +155,7 @@ GitHub 会识别仓库根目录的 [`CITATION.cff`](CITATION.cff)。引用时建
 <details>
 <summary><strong>English summary</strong></summary>
 
-**ashare-l2 documents and indexes historical Level-2 data for China A-shares.** The repository contains a synthetic `DEMO.SZ` sample with 10-level order book snapshots, order-by-order records and tick-by-tick trades in daily CSV partitions. The repository itself does not host the complete historical archive.
+**ashare-l2 documents and indexes historical Level2 (Level-2 / L2) data for China A-shares.** The repository contains a synthetic `DEMO.SZ` sample with 10-level order book snapshots, order-by-order records and tick-by-tick trades in daily CSV partitions. The repository itself does not host the complete historical archive.
 
 - **Markets:** Shanghai Stock Exchange (SSE) and Shenzhen Stock Exchange (SZSE), subject to archive availability.
 - **Maintainer-stated coverage:** 2017 to present; confirm exact symbols and trading dates before purchase or research.
@@ -178,3 +178,7 @@ For field definitions, see the [schema reference](docs/schema.md). For provenanc
 - 字段修正、解析示例和文档改进：提交 [Issue](https://github.com/submato/ashare-l2/issues) 或 Pull Request。
 - 数据范围、下载和合作：**lukalaoban@gmail.com**
 - Repository: <https://github.com/submato/ashare-l2>
+
+## 相关检索词
+
+A股Level2、A股Level2数据、Level2数据、Level2历史数据、A股L2数据、股票level2数据、沪深Level2、十档盘口快照、逐笔委托、逐笔成交、tick数据、订单簿数据、高频量化数据、China A-share Level2 data、A-share Level-2 historical market data、limit order book、tick-by-tick、order-by-order。
