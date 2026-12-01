@@ -20,9 +20,9 @@ GitHub 仓库只包含合成演示样例，不托管完整历史数据。网站�
 
 - **免费数据**：2026 年 9 月至 11 月，共 3 个月；注册登录后免费获取。
 - **限时特惠**：2026 年 6 月至 11 月，共 6 个月，¥9.9。
-- **2026 全年**：2026 年 1 月至 12 月，¥299。
-- **近 3 年 / 近 5 年**：2024–2026 年 ¥499；2022–2026 年 ¥699。
-- **全历史买断**：2017 年至今，¥1999；后续每日更新不再另行收费。
+- **2026 全年**：2026 年 1 月至 12 月，¥99。
+- **近 3 年 / 近 5 年**：2024–2026 年 ¥299；2022–2026 年 ¥599。
+- **全历史买断**：2017 年至今，¥1888；后续每日更新不再另行收费。
 - **单月增量**：2026 年 12 月 ¥29.9；2027 年起 ¥30/月，按月手动购买，不自动续费。
 
 文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
@@ -160,7 +160,7 @@ GitHub 会识别仓库根目录的 [`CITATION.cff`](CITATION.cff)。引用时建
 - **Markets:** Shanghai Stock Exchange (SSE) and Shenzhen Stock Exchange (SZSE), subject to archive availability.
 - **Maintainer-stated coverage:** 2017 to present; confirm exact symbols and trading dates before purchase or research.
 - **Free website download:** September-November 2026 after registration.
-- **Paid ranges:** June-November 2026 for ¥9.9; calendar year 2026 for ¥299; multi-year and full-history packages are also available.
+- **Paid ranges:** June-November 2026 for ¥9.9; calendar year 2026 for ¥99; multi-year and full-history packages are also available.
 - **Formats:** Wind-style CSV; historical files are commonly GBK encoded, while the included demo is UTF-8.
 - **Use cases:** quantitative finance, limit order book research, market microstructure, order flow analysis, high-frequency data engineering and event-driven backtesting.
 - **Important limitation:** market-data licensing is separate from the MIT license covering repository code and documentation.
