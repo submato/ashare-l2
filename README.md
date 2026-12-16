@@ -16,15 +16,20 @@
 
 ## 免费数据下载链接
 
-GitHub 仓库只包含合成演示样例，不托管全量数据。网站提供的都是 **A股 Level2 数据（股票 Level2 / L2 CSV 文件，覆盖 2017 年至今并按交易日更新）**，内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
+GitHub 仓库只包含合成演示样例，不托管全量数据。
+
+网站提供的都是 **A股 Level2 数据（股票 Level2 / L2 CSV 文件，覆盖 2017 年至今并按交易日更新）**， 内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
+
+
 
 
 
 文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
 
-**[前往 DataFlow 获取免费数据或选择付费范围](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)**
+**网盘数据**：**[前往 DataFlow 获取免费数据](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)**
 
-[不想下载全市场？按个股实时查询 Level2 历史数据，支持 Python SDK](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)
+**在线api**：不想下载并处理庞大的数据 我们也提供按个股实时查询 Level2 历史数据：
+[实时level2历史api](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)
 
 **email**：**lukalaoban@gmail.com**。 【回复不及时】
 
