@@ -18,18 +18,13 @@
 
 GitHub 仓库只包含合成演示样例，不托管全量数据。网站提供的都是 **A股 Level2 数据（股票 Level2 / L2 CSV 文件，覆盖 2017 年至今并按交易日更新）**，内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
 
-- **免费数据**：2026 年 9 月至 11 月，共 3 个月；注册登录后免费获取。
-- **限时特惠**：2026 年 6 月至 11 月，共 6 个月，¥9.9（购买后 7 天内升级全年 / 近 3 年 / 近 5 年 / 全历史买断，均可全额抵扣 ¥9.9）。
-- **2026 全年**：2026 年 1 月至 12 月，¥99。
-- **近 3 年 / 近 5 年**：2024–2026 年 ¥299；2022–2026 年 ¥599。
-- **全历史买断**：2017 年至今，¥1888；后续每日更新不再另行收费。
-- **单月增量**：2026 年 12 月 ¥29.9；2027 年起 ¥30/月，按月手动购买，不自动续费。
+
 
 文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
 
 **[前往 DataFlow 获取免费数据或选择付费范围](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)**
 
-
+[不想下载全市场？按个股实时查询 Level2 历史数据，支持 Python SDK](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)
 
 **email**：**lukalaoban@gmail.com**。 【回复不及时】
 
