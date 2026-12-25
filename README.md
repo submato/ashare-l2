@@ -6,30 +6,38 @@
 
 **ashare-l2 是中国 A股Level2数据（A股 Level2 / Level-2 / L2 行情数据）的公开索引、字段规范与演示样例仓库**，覆盖沪深A股十档盘口快照、逐笔委托（Order-by-Order）和逐笔成交（Tick-by-Tick）CSV，支持 2017 年至今与每日增量更新，适用于量化交易研究、高频因子挖掘、市场微观结构分析、订单簿与订单流研究以及论文实证回测。
 
-**如果你的分钟级策略没效果、回撤数据也不好，不妨来试试 A股 Level2 逐笔与十档数据。**
+想研究一只股票，不必先下载整月文件。[用 Python 试读 100 笔真实成交](#试读逐笔成交)，或[按股票、日期和时段查询历史 Level2](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)。
 
 > English: `ashare-l2` is an open index, schema reference, and sample dataset for China A-share Level2 (Level-2 / L2) market data, including 10-level limit order book snapshots, order-by-order events, and tick-by-tick trades for SSE and SZSE.
 
 [数据下载](#免费数据下载链接) · [字段说明](docs/schema.md) · [数据卡](docs/data-card.md) · [Python 读取示例](#如何读取-csv) · [常见问题](#常见问题) · [英文简介](#english-summary)
-
-
-
 ## 免费数据下载链接
 
-GitHub 仓库只包含合成演示样例，不托管全量数据。
+- **批量回测**：[网盘下载免费月份或选购历史整包](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)。GitHub 内的 `DEMO.SZ` 仅为合成数据。
+- **单股研究**：[Python SDK](https://github.com/submato/a-share-level2-python) 可按需取历史成交、委托和十档快照。下面的固定样例免费；自选标的按流量计费，不提供实时推送。网盘整包与 API 额度分开。
 
-网站提供的都是 **A股 Level2 数据（股票 Level2 / L2 CSV 文件，覆盖 2017 年至今并按交易日更新）**， 内容包括十档行情快照、逐笔委托和逐笔成交；不是实时行情 API。
+## 试读逐笔成交
 
+贵州茅台开盘集合竞价的 100 笔成交里，有几笔达到 20 万元？用 Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.5"`，无需注册或密钥：
 
+```python
+from decimal import Decimal
+from dataflow_l2 import Level2
 
+rows = Level2().sample_trades()
+amounts = [Decimal(r["price"]) * Decimal(r["volume"]) / 10000 for r in rows]
+large = [v for v in amounts if v >= 200000]
+print(f"{len(large)} 笔，合计 {sum(large):,.2f} 元")
+```
 
+固定样例结果：**34 笔，合计 16,124,000.00 元**。这 100 笔都发生在 2025-12-31 09:25:00.010，按时间去重会丢掉 99 笔。它们只是集合竞价的一个片段，不代表全天，也不能据此判断机构买卖。
 
-文件较大，建议下载后先校验目录、编码和字段，再批量导入数据库或回测系统。
+- [逐笔筛大单](scripts/large_trades.py)：克隆后运行 `python scripts/large_trades.py --threshold 500000`，也可离线读取自己的 `trades.csv.gz`。
+- [大单资金流](https://github.com/submato/a-share-capital-flow)：分列买、卖和未标注方向，检查金额是否守恒。
+- [十档盘口回放](https://github.com/submato/a-share-order-book)：用快照观察价差和挂量变化，不从成交反推盘口。
+- [逐笔回测](https://github.com/submato/a-share-tick-backtest)：用跨日样例验证同毫秒成交限制与 T+1。
 
-**网盘数据**：**[前往 DataFlow 获取免费数据](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)**
-
-**在线api**：不想下载并处理庞大的数据 我们也提供按个股实时查询 Level2 历史数据：
-[实时level2历史api](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)
+想换成自己的股票？[先查历史覆盖范围和流量规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades)，再用一个已上市交易日的小窗口验证，避免批量跑空。
 
 **email**：**lukalaoban@gmail.com**。 【回复不及时】
 
