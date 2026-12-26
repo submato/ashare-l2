@@ -4,7 +4,6 @@
 
 - 📦 **[全市场下载](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**：2017 年至今，按月下载，部分月份免费。
 - ⚡ **[单股查询 API](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)**：选股票、日期和字段，按流量计费。
-- 🔍 **[免费体验](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_sample#free-sample)**：免登录看贵州茅台 100 笔真实成交。
 
 沪深 A 股 · 逐笔成交 · 逐笔委托 · 十档盘口
 
