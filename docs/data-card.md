@@ -26,6 +26,14 @@
 
 本仓库不应被理解为完整历史数据的镜像。公开下载范围会随存储与发布计划变化，使用者应以 [README 数据入口](../README.md#免费数据下载链接)和下载包内的实际文件为准。
 
+## 单股历史查询与全市场整包的区别
+
+[DataFlow Level2 历史数据 API](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_data_card) 支持网页和 [Python SDK](https://github.com/submato/a-share-level2-python) 按证券、日期、时段、字段实时提取已入库的历史记录，不推送盘中行情。整包覆盖年份不代表每只股票的每个通道都能通过 API 查询。
+
+- 研究一只股票或一段交易时间：用 `trades` 查逐笔成交、`orders` 查逐笔委托、`quotes` 查十档行情快照。自选明细按实际收齐的压缩结果计费，不包含在整包里。
+- 全市场批量回测：下载对应月份的归档文件，按证券与日期在本地筛选。下文列数描述仓库演示文件，不是 API 的字段清单。
+- 复现实验：注明使用整包还是 API。API 还需记录 SDK 版本、通道、证券、日期、时段、字段以及缺日提示；不在论文或代码中保存 API Key。
+
 ## 数据组成
 
 ### 十档行情快照

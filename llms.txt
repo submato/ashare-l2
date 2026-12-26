@@ -1,6 +1,14 @@
-# ashare-l2
+# ashare-l2 · A股 Level2 历史数据下载与实时查询 API
 
-> 中国 A股Level2数据（A股 Level2 / Level-2 / L2 行情数据）索引与格式文档，包含沪深十档盘口快照、逐笔委托和逐笔成交（2017 年至今，按日更新）。
+> DataFlow 提供两种沪深 A 股 Level2 历史数据获取方式：按月下载全市场文件，或通过网页和 Python SDK 实时查询已入库的历史记录。实时查询不等于盘中实时行情推送。
+
+## 单股历史数据 API
+
+- [DataFlow Level2 API](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_llms_api)：按证券、日期、时段和字段查询逐笔成交（trades）、逐笔委托（orders）和十档快照（quotes）。API 可查范围不能由整包年份推断。
+- [免费逐笔成交 CSV](https://level2.dataflowserver.org/products/level2/api/sample/trades.csv)：600519.SH 在 2025-12-31 的 100 笔真实成交，无需注册或 API Key。与仓库内合成样例不同。
+- [Python SDK](https://github.com/submato/a-share-level2-python)：Python 3.11+，付费查询需要 dataflow-l2 0.1.6 或更高版本。query() 返回 pandas DataFrame，download() 导出 CSV.gz。
+- [PyPI 安装说明](https://pypi.org/project/dataflow-l2/)：包名 dataflow-l2，导入名 dataflow_l2。
+- [单股查询代码](https://github.com/submato/ashare-l2#单股查询示例)：仅查一只股票开盘第一分钟的成交。自选查询按实际收齐的压缩结果计费，命中本地缓存不扣量。整包不含 API 额度。
 
 ## 核心文档
 
@@ -16,19 +24,14 @@
 - [逐笔委托样例](https://github.com/submato/ashare-l2/blob/main/data/DEMO.SZ/l2/20250102/%E9%80%90%E7%AC%94%E5%A7%94%E6%89%98.csv)：UTF-8 合成 CSV，包含 10 个委托事件字段。
 - [逐笔成交样例](https://github.com/submato/ashare-l2/blob/main/data/DEMO.SZ/l2/20250102/%E9%80%90%E7%AC%94%E6%88%90%E4%BA%A4.csv)：UTF-8 合成 CSV，包含 12 个成交和撤单事件字段。
 
-## 关键事实
+## 归档文件与样例
 
 - 主题：中国 A 股 Level-2 历史行情数据。
 - 市场：上海证券交易所和深圳证券交易所，实际范围以数据库存为准。
 - 通道：十档盘口快照、逐笔委托和逐笔成交。
 - 分区结构：`data/{SYMBOL}/l2/{YYYYMMDD}/`。
-- 作者说明的历史库存：2017 年至今；具体证券和交易日需联系确认。
-- 网站免费范围：2026 年 9 月至 11 月，注册登录后免费获取。
-- 限时特惠：2026 年 6 月至 11 月，共 6 个月，人民币 9.9 元。
-- 2026 全年：2026 年 1 月至 12 月，人民币 99 元。
-- 近 3 年：2024 年至 2026 年，人民币 299 元。
-- 近 5 年：2022 年至 2026 年，人民币 599 元。
-- 全历史买断：2017 年至今，人民币 1888 元，后续每日更新不再另行收费。
+- 维护者说明的历史整包库存：2017 年至今；具体证券和交易日需核对。
+- 截至 2026-12-26，网站免费整包月份为 2026 年 9 月至 11 月，注册登录后获取。免费月份和价格以网站为准。
 - GitHub 演示样例：日期为 2025 年 1 月 2 日的合成 `DEMO.SZ` 数据。
 - 常见格式：Wind 风格 CSV；历史文件通常为 GBK 编码，演示文件为 UTF-8。
 - 仓库范围：文档、数据索引和小型样例；GitHub 不托管完整历史数据。
@@ -36,7 +39,6 @@
 ## 数据获取
 
 - [DataFlow A 股 Level2 数据入口](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_llms)：获取免费月份，或购买 6 个月、全年、多年与全历史数据。
-- 该入口提供历史 CSV 文件下载，不是实时行情 API。
 
 ## 使用与许可
 
@@ -52,6 +54,6 @@
 - 问题反馈：https://github.com/submato/ashare-l2/issues
 - 数据可用性：lukalaoban@gmail.com
 
-## English Keywords
+## English summary
 
-China A-share Level2 data; China A-share Level-2 market data; A股Level2数据; Level2历史数据; 股票level2数据; 10-level order book; order-by-order data; tick-by-tick trades; quantitative finance; market microstructure.
+DataFlow offers bulk CSV downloads and an on-demand historical market data API for China A-shares (SSE and SZSE). Query tick-by-tick trades, individual orders and 10-level order book snapshots. This is not a live market feed.

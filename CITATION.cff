@@ -8,13 +8,15 @@ authors:
 repository-code: "https://github.com/submato/ashare-l2"
 url: "https://github.com/submato/ashare-l2"
 abstract: >-
-  中国 A股Level2数据（Level2 / L2 行情数据）索引、字段文档与合成样例，包含沪深市场
-  十档盘口快照、逐笔委托和逐笔成交，覆盖 2017 年至今并按日更新。
+  沪深 A 股 Level2 历史数据索引、字段文档与合成样例，包含十档盘口快照、逐笔委托和逐笔成交。
+  提供全市场历史文件下载索引和 Python API 查询示例。API 按需查询已入库的历史数据，不推送盘中行情。
 keywords:
   - A股
   - A股Level2
   - Level2数据
   - Level2历史数据
+  - 历史行情 API
+  - Python
   - 十档盘口
   - 逐笔委托
   - 逐笔成交

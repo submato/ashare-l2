@@ -1,24 +1,28 @@
-# A股 Level2 数据 | A股Level2行情数据与下载索引（ashare-l2）
+# A股 Level2 历史数据下载与实时查询 API · ashare-l2
+
+**只研究几只股票，不必下载全市场。** DataFlow Level2 API 按股票、日期、时段和字段实时查询已入库的沪深 A 股历史数据，支持逐笔成交、逐笔委托和十档盘口快照。可用网页或 Python SDK 查询，**不提供盘中实时行情推送**。
+
+**[免登录看 100 笔真实成交](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_sample#free-sample)** · **[按个股在线查询历史数据](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)** · **[下载全市场免费月份](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**
 
 [![License: MIT](https://img.shields.io/badge/code%20%26%20docs-MIT-2ea44f.svg)](LICENSE)
 [![Data Format](https://img.shields.io/badge/data-CSV-0969da.svg)](docs/schema.md)
 [![Markets](https://img.shields.io/badge/markets-SSE%20%7C%20SZSE-d1242f.svg)](#数据集包含什么)
 
-**ashare-l2 是中国 A股Level2数据（A股 Level2 / Level-2 / L2 行情数据）的公开索引、字段规范与演示样例仓库**，覆盖沪深A股十档盘口快照、逐笔委托（Order-by-Order）和逐笔成交（Tick-by-Tick）CSV，支持 2017 年至今与每日增量更新，适用于量化交易研究、高频因子挖掘、市场微观结构分析、订单簿与订单流研究以及论文实证回测。
+`ashare-l2` 提供历史数据索引、CSV 字段规范、合成样例和清洗脚本。全量历史文件和在线查询服务由 DataFlow 提供，不存放在 GitHub。
 
-想研究一只股票，不必先下载整月文件。[用 Python 试读 100 笔真实成交](#试读逐笔成交)，或[按股票、日期和时段查询历史 Level2](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)。
+China A-share Level 2 market data: query historical tick-by-tick trades, orders and 10-level order book snapshots on demand, or download bulk CSV archives. No live market feed. [English summary](#english-summary)
 
-> English: `ashare-l2` is an open index, schema reference, and sample dataset for China A-share Level2 (Level-2 / L2) market data, including 10-level limit order book snapshots, order-by-order events, and tick-by-tick trades for SSE and SZSE.
+[免费样例](#试读逐笔成交) · [单股查询代码](#单股查询示例) · [字段说明](docs/schema.md) · [数据卡](docs/data-card.md) · [读取 CSV](#2-如何读取-csv) · [常见问题](#常见问题)
 
-[数据下载](#免费数据下载链接) · [字段说明](docs/schema.md) · [数据卡](docs/data-card.md) · [Python 读取示例](#如何读取-csv) · [常见问题](#常见问题) · [英文简介](#english-summary)
 ## 免费数据下载链接
 
-- **批量回测**：[网盘下载免费月份或选购历史整包](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme)。GitHub 内的 `DEMO.SZ` 仅为合成数据。
-- **单股研究**：[Python SDK](https://github.com/submato/a-share-level2-python) 可按需取历史成交、委托和十档快照。下面的固定样例免费；自选标的按流量计费，不提供实时推送。网盘整包与 API 额度分开。
+- **验证字段和单位**：直接读[贵州茅台 100 行逐笔成交 CSV](https://level2.dataflowserver.org/products/level2/api/sample/trades.csv)，无需注册或密钥。仓库内的 `DEMO.SZ` 则是合成数据。
+- **全市场回测**：登录后[按月领取免费历史整包或查看其他年份](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_archive_months#free-downloads)，适合本地批量清洗和重复回测。
+- **只查某只股票的一段时间**：用 [Python SDK](https://github.com/submato/a-share-level2-python) 或网页按需取数。自选明细按实际收齐的压缩结果扣流量，整包和 API 分开购买。
 
 ## 试读逐笔成交
 
-贵州茅台开盘集合竞价的 100 笔成交里，有几笔达到 20 万元？用 Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.5"`，无需注册或密钥：
+贵州茅台开盘集合竞价的 100 笔成交里，有几笔达到 20 万元？用 Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.6"`，无需注册或密钥：
 
 ```python
 from decimal import Decimal
@@ -37,7 +41,25 @@ print(f"{len(large)} 笔，合计 {sum(large):,.2f} 元")
 - [十档盘口回放](https://github.com/submato/a-share-order-book)：用快照观察价差和挂量变化，不从成交反推盘口。
 - [逐笔回测](https://github.com/submato/a-share-tick-backtest)：用跨日样例验证同毫秒成交限制与 T+1。
 
-想换成自己的股票？[先查历史覆盖范围和流量规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades)，再用一个已上市交易日的小窗口验证，避免批量跑空。
+## 单股查询示例
+
+**如何只下载贵州茅台开盘第一分钟的逐笔成交？** 用 `trades` 选成交通道，指定 `600519.SH`、交易日和时段。只取时间、价格、数量，不必先解压全市场 CSV。
+
+以下是**收费查询**。先[核对历史覆盖范围和计费规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades#pricing)，在 Python 3.11+ 环境运行 `python -m pip install -U "dataflow-l2[pandas]>=0.1.6"`，在本机安全设置 `LEVEL2_API_KEY`。仅在接受扣量后运行，不要把密钥写入脚本。
+
+```python
+from dataflow_l2 import Level2
+
+ticks = Level2().query(
+    symbol="600519.SH", start_date="2025-01-02", end_date="2025-01-02",
+    channel="trades", fields=["time", "price", "volume"],
+    start_time="09:30:00", end_time="09:30:59.999",
+)
+print(len(ticks), "笔成交")
+print(ticks.head())
+```
+
+`head()` 只限制本地显示，减少下载量要在请求中选时段和字段。查逐笔委托用 `orders`，查十档快照用 `quotes`，不同通道要选对应的字段。参见 [SDK 的集合竞价、跨日查询与缓存示例](https://github.com/submato/a-share-level2-python#readme)。
 
 **email**：**lukalaoban@gmail.com**。 【回复不及时】
 
@@ -77,7 +99,7 @@ A股 Level2 数据比基础 Level-1 行情提供更深的盘口和更细的事�
 
 ## 数据覆盖范围
 
-这里需要区分三个范围，避免把演示文件误认为完整数据集：
+整包库存和 API 可查范围不同。以下月份和价格为 2026-12-26 的整包信息：
 
 | 范围 | 覆盖情况 | 获取方式 |
 |---|---|---|
@@ -86,7 +108,7 @@ A股 Level2 数据比基础 Level-1 行情提供更深的盘口和更细的事�
 | 限时特惠 | `2026-06` 至 `2026-11`，共 6 个月 | 网站购买，¥9.9 |
 | 作者维护的历史库存 | 沪深 A 股 `2017` 年至今；具体股票和交易日需确认 | 网站选择数据范围 |
 
-公开数据计划按存储条件滚动更新，实际可用月份始终以本 README 的下载表为准。
+实际免费月份和价格以[网站下载页](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_coverage#free-downloads)为准。API 可查日期还取决于具体证券和通道。
 
 ## 快速开始
 
@@ -181,6 +203,14 @@ duckdb -c "SELECT 万得代码, 自然日, 时间, 成交价, 申买价1, 申卖
 
 ## 常见问题
 
+### A股 Level2 实时查询 API 能看今天盘中的行情吗？
+
+不能。这里的「实时查询」指收到请求后按条件提取**已入库的历史记录**，不订阅交易所实时行情。要研究历史盘口，用 `quotes`；要看每一笔成交，用 `trades`；要看委托事件，用 `orders`。
+
+### 免费样例、网盘下载和 Python API 怎么收费？
+
+固定的 100 笔成交样例免费且无需登录。指定免费月份的全市场文件需登录领取。自选证券和日期的 API 查询使用独立流量包，命中本地缓存不重复扣量。购买整包不含 API 额度。
+
 ### 这个仓库提供免费的 A股 Level2 数据吗？
 
 是。仓库免费提供可直接克隆的演示样例；网站免费提供 2026 年 9 月至 11 月的 A股 Level2 数据。GitHub 不承载全量文件，其他日期和股票范围可在[数据下载入口](#免费数据下载链接)选择。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
@@ -209,6 +239,7 @@ GitHub 会识别仓库根目录的 [`CITATION.cff`](CITATION.cff)。引用时建
 **ashare-l2 documents and indexes historical Level2 (Level-2 / L2) data for China A-shares.** The repository contains a synthetic `DEMO.SZ` sample with 10-level order book snapshots, order-by-order records and tick-by-tick trades in daily CSV partitions. The repository itself does not host the complete historical archive.
 
 - **Markets:** Shanghai Stock Exchange (SSE) and Shenzhen Stock Exchange (SZSE), subject to archive availability.
+- **Historical data API:** [Use the Python SDK](https://github.com/submato/a-share-level2-python) to request one symbol, date range, time window and selected fields. The fixed 100-trade sample is free. Custom queries are metered separately from bulk downloads. No streaming or intraday live data.
 - **Maintainer-stated coverage:** 2017 to present; confirm exact symbols and trading dates before purchase or research.
 - **Free website download:** September-November 2026 after registration.
 - **Paid ranges:** June-November 2026 for ¥9.9; calendar year 2026 for ¥99; multi-year and full-history packages are also available.
@@ -229,7 +260,3 @@ For field definitions, see the [schema reference](docs/schema.md). For provenanc
 - 字段修正、解析示例和文档改进：提交 [Issue](https://github.com/submato/ashare-l2/issues) 或 Pull Request。
 - 数据范围、下载和合作：**lukalaoban@gmail.com**
 - Repository: <https://github.com/submato/ashare-l2>
-
-## 相关检索词
-
-A股Level2、A股Level2数据、Level2数据、股票level2数据、A股L2数据、Level2行情数据、Level2历史数据、沪深Level2、十档盘口快照、逐笔委托、逐笔成交、tick数据、订单簿数据、高频量化数据、China A-share Level2 data、A-share Level-2 market data、limit order book、tick-by-tick、order-by-order。
