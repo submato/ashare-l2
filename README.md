@@ -8,55 +8,7 @@
 
 沪深 A 股 · 逐笔成交 · 逐笔委托 · 十档盘口
 
-## 试读逐笔成交
 
-[这 100 笔成交](https://level2.dataflowserver.org/products/level2/api/sample/trades.csv)里，有几笔达到 20 万元？
-
-Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.6"`，无需密钥：
-
-```python
-from decimal import Decimal
-from dataflow_l2 import Level2
-
-rows = Level2().sample_trades()
-amounts = [Decimal(r["price"]) * Decimal(r["volume"]) / 10000 for r in rows]
-large = [v for v in amounts if v >= 200000]
-print(f"{len(large)} 笔，合计 {sum(large):,.2f} 元")
-```
-
-**34 笔，合计 1,612.4 万元。** 这 100 笔集合竞价成交的时间都是 `2025-12-31 09:25:00.010`，按时间去重会丢掉 99 笔。
-
-<details>
-<summary>更多示例：筛大单、资金流、盘口回放、逐笔回测</summary>
-
-- [逐笔筛大单](scripts/large_trades.py)：克隆后运行 `python scripts/large_trades.py --threshold 500000`，也可离线读取自己的 `trades.csv.gz`。
-- [大单资金流](https://github.com/submato/a-share-capital-flow)：分列买、卖和未标注方向，检查金额是否守恒。
-- [十档盘口回放](https://github.com/submato/a-share-order-book)：用快照观察价差和挂量变化，不从成交反推盘口。
-- [逐笔回测](https://github.com/submato/a-share-tick-backtest)：用跨日样例验证同毫秒成交限制与 T+1。
-
-</details>
-
-## 单股查询示例
-
-只查贵州茅台开盘第一分钟的成交时间、价格和数量：
-
-**以下查询收费。** 先[确认覆盖范围和计费规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades#pricing)，安装 `python -m pip install -U "dataflow-l2[pandas]>=0.1.6"`，设置环境变量 `LEVEL2_API_KEY`。
-
-```python
-from dataflow_l2 import Level2
-
-ticks = Level2().query(
-    symbol="600519.SH", start_date="2025-01-02", end_date="2025-01-02",
-    channel="trades", fields=["time", "price", "volume"],
-    start_time="09:30:00", end_time="09:30:59.999",
-)
-print(len(ticks), "笔成交")
-print(ticks.head())
-```
-
-`head()` 只限制显示行数，不减少下载量。更多用法见 [Python SDK](https://github.com/submato/a-share-level2-python#readme)。
-
-[字段说明](docs/schema.md) · [读取 CSV](#2-如何读取-csv) · [常见问题](#常见问题) · [English](#english-summary)
 
 ## 数据集包含什么？
 
