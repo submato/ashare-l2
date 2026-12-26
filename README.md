@@ -4,6 +4,7 @@
 
 - 📦 **[全市场下载](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**：2017 年至今，按月下载，部分月份免费。
 - ⚡ **[单股查询 API](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)**：选股票、日期和字段，按流量计费。
+- 📬 **联系我**：[Telegram（回复较快）](https://t.me/xhsdatasever) · [lukalaoban@gmail.com](mailto:lukalaoban@gmail.com)
 
 沪深 A 股 · 逐笔成交 · 逐笔委托 · 十档盘口
 
@@ -247,8 +248,7 @@ For field definitions, see the [schema reference](docs/schema.md). For provenanc
 
 完整 Level-2 数据体积很大，普通 Git 仓库不适合保存全量历史。GitHub 建议单文件保持在 50 MB 以下，并拒绝大于 100 MB 的普通 Git 对象。大规模数据应使用 Git LFS、GitHub Releases 或 OSS/S3/R2 等对象存储，本仓库只维护索引、文档和小型样例。
 
-## 贡献与联系
+## 参与贡献
 
 - 字段修正、解析示例和文档改进：提交 [Issue](https://github.com/submato/ashare-l2/issues) 或 Pull Request。
-- 数据范围、下载和合作：[Telegram（回复较快）](https://t.me/xhsdatasever) · **lukalaoban@gmail.com**
 - Repository: <https://github.com/submato/ashare-l2>
