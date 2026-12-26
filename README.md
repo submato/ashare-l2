@@ -1,28 +1,18 @@
-# A股 Level2 历史数据下载与实时查询 API · ashare-l2
+# A股 Level2 历史数据下载与查询 API
 
-**只研究几只股票，不必下载全市场。** DataFlow Level2 API 按股票、日期、时段和字段实时查询已入库的沪深 A 股历史数据，支持逐笔成交、逐笔委托和十档盘口快照。可用网页或 Python SDK 查询，**不提供盘中实时行情推送**。
+沪深逐笔成交、逐笔委托、十档盘口。只查一只股票，不用下载全市场。
 
-**[免登录看 100 笔真实成交](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_sample#free-sample)** · **[按个股在线查询历史数据](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)** · **[下载全市场免费月份](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**
+<a id="免费数据下载链接"></a>
 
-[![License: MIT](https://img.shields.io/badge/code%20%26%20docs-MIT-2ea44f.svg)](LICENSE)
-[![Data Format](https://img.shields.io/badge/data-CSV-0969da.svg)](docs/schema.md)
-[![Markets](https://img.shields.io/badge/markets-SSE%20%7C%20SZSE-d1242f.svg)](#数据集包含什么)
-
-`ashare-l2` 提供历史数据索引、CSV 字段规范、合成样例和清洗脚本。全量历史文件和在线查询服务由 DataFlow 提供，不存放在 GitHub。
-
-China A-share Level 2 market data: query historical tick-by-tick trades, orders and 10-level order book snapshots on demand, or download bulk CSV archives. No live market feed. [English summary](#english-summary)
-
-[免费样例](#试读逐笔成交) · [单股查询代码](#单股查询示例) · [字段说明](docs/schema.md) · [数据卡](docs/data-card.md) · [读取 CSV](#2-如何读取-csv) · [常见问题](#常见问题)
-
-## 免费数据下载链接
-
-- **验证字段和单位**：直接读[贵州茅台 100 行逐笔成交 CSV](https://level2.dataflowserver.org/products/level2/api/sample/trades.csv)，无需注册或密钥。仓库内的 `DEMO.SZ` 则是合成数据。
-- **全市场回测**：登录后[按月领取免费历史整包或查看其他年份](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_archive_months#free-downloads)，适合本地批量清洗和重复回测。
-- **只查某只股票的一段时间**：用 [Python SDK](https://github.com/submato/a-share-level2-python) 或网页按需取数。自选明细按实际收齐的压缩结果扣流量，整包和 API 分开购买。
+- **[免费样例](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_sample#free-sample)**：免登录看贵州茅台 100 笔真实成交。
+- **[单股查询 API](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_api_readme)**：实时查询历史数据，按流量计费。
+- **[全市场下载](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**：按月下载 CSV，部分月份免费。
 
 ## 试读逐笔成交
 
-贵州茅台开盘集合竞价的 100 笔成交里，有几笔达到 20 万元？用 Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.6"`，无需注册或密钥：
+[这 100 笔成交](https://level2.dataflowserver.org/products/level2/api/sample/trades.csv)里，有几笔达到 20 万元？
+
+Python 3.11+ 安装 `python -m pip install -U "dataflow-l2>=0.1.6"`，无需密钥：
 
 ```python
 from decimal import Decimal
@@ -34,18 +24,23 @@ large = [v for v in amounts if v >= 200000]
 print(f"{len(large)} 笔，合计 {sum(large):,.2f} 元")
 ```
 
-固定样例结果：**34 笔，合计 16,124,000.00 元**。这 100 笔都发生在 2025-12-31 09:25:00.010，按时间去重会丢掉 99 笔。它们只是集合竞价的一个片段，不代表全天，也不能据此判断机构买卖。
+**34 笔，合计 1,612.4 万元。** 这 100 笔集合竞价成交的时间都是 `2025-12-31 09:25:00.010`，按时间去重会丢掉 99 笔。
+
+<details>
+<summary>更多示例：筛大单、资金流、盘口回放、逐笔回测</summary>
 
 - [逐笔筛大单](scripts/large_trades.py)：克隆后运行 `python scripts/large_trades.py --threshold 500000`，也可离线读取自己的 `trades.csv.gz`。
 - [大单资金流](https://github.com/submato/a-share-capital-flow)：分列买、卖和未标注方向，检查金额是否守恒。
 - [十档盘口回放](https://github.com/submato/a-share-order-book)：用快照观察价差和挂量变化，不从成交反推盘口。
 - [逐笔回测](https://github.com/submato/a-share-tick-backtest)：用跨日样例验证同毫秒成交限制与 T+1。
 
+</details>
+
 ## 单股查询示例
 
-**如何只下载贵州茅台开盘第一分钟的逐笔成交？** 用 `trades` 选成交通道，指定 `600519.SH`、交易日和时段。只取时间、价格、数量，不必先解压全市场 CSV。
+只查贵州茅台开盘第一分钟的成交时间、价格和数量：
 
-以下是**收费查询**。先[核对历史覆盖范围和计费规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades#pricing)，在 Python 3.11+ 环境运行 `python -m pip install -U "dataflow-l2[pandas]>=0.1.6"`，在本机安全设置 `LEVEL2_API_KEY`。仅在接受扣量后运行，不要把密钥写入脚本。
+**以下查询收费。** 先[确认覆盖范围和计费规则](https://level2.dataflowserver.org/products/level2/api/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_large_trades#pricing)，安装 `python -m pip install -U "dataflow-l2[pandas]>=0.1.6"`，设置环境变量 `LEVEL2_API_KEY`。
 
 ```python
 from dataflow_l2 import Level2
@@ -59,11 +54,9 @@ print(len(ticks), "笔成交")
 print(ticks.head())
 ```
 
-`head()` 只限制本地显示，减少下载量要在请求中选时段和字段。查逐笔委托用 `orders`，查十档快照用 `quotes`，不同通道要选对应的字段。参见 [SDK 的集合竞价、跨日查询与缓存示例](https://github.com/submato/a-share-level2-python#readme)。
+`head()` 只限制显示行数，不减少下载量。更多用法见 [Python SDK](https://github.com/submato/a-share-level2-python#readme)。
 
-**email**：**lukalaoban@gmail.com**。 【回复不及时】
-
-**telegram**： https://t.me/xhsdatasever 【回复更及时】
+[字段说明](docs/schema.md) · [读取 CSV](#2-如何读取-csv) · [常见问题](#常见问题) · [English](#english-summary)
 
 ## 数据集包含什么？
 
@@ -213,7 +206,7 @@ duckdb -c "SELECT 万得代码, 自然日, 时间, 成交价, 申买价1, 申卖
 
 ### 这个仓库提供免费的 A股 Level2 数据吗？
 
-是。仓库免费提供可直接克隆的演示样例；网站免费提供 2026 年 9 月至 11 月的 A股 Level2 数据。GitHub 不承载全量文件，其他日期和股票范围可在[数据下载入口](#免费数据下载链接)选择。代码与文档使用 MIT License，行情数据本身可能受独立授权条款约束。
+仓库提供合成样例。登录后可[下载免费月份的全市场数据](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_archive_months#free-downloads)。完整历史文件不存放在 GitHub。
 
 ### 数据是否覆盖上海证券交易所和深圳证券交易所？
 
@@ -258,5 +251,5 @@ For field definitions, see the [schema reference](docs/schema.md). For provenanc
 ## 贡献与联系
 
 - 字段修正、解析示例和文档改进：提交 [Issue](https://github.com/submato/ashare-l2/issues) 或 Pull Request。
-- 数据范围、下载和合作：**lukalaoban@gmail.com**
+- 数据范围、下载和合作：[Telegram（回复较快）](https://t.me/xhsdatasever) · **lukalaoban@gmail.com**
 - Repository: <https://github.com/submato/ashare-l2>
