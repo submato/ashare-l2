@@ -42,6 +42,8 @@ A股 Level2 数据比基础 Level-1 行情提供更深的盘口和更细的事�
 
 完整字段表、编码和质量校验清单见 [A-Share Level2 Schema](docs/schema.md)。
 
+想用同一份 CSV 核对结果？见 [10 个可复制示例](docs/level2-examples.md)：同毫秒成交去重、VWAP、分钟 K 线、vn.py、wtpy 和 MCP。也可以按任务查看 [在线教程](https://level2.dataflowserver.org/products/level2/guides/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_guides)。
+
 ## 数据覆盖范围
 
 整包库存和 API 可查范围不同。以下月份和价格为 2026-12-26 的整包信息：
