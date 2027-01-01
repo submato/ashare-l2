@@ -1,5 +1,11 @@
 # A股 Level2 历史数据下载与查询 API
 
+## 感谢以下赞助商
+
+| 赞助商 | 服务 |
+| --- | --- |
+| **[DataFlow 小红书 API](https://dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=dataflow_cross_promo&utm_content=ashare_l2_readme)** | 按关键词搜索笔记、读取评论和博主资料 · [Python 示例](https://github.com/submato/xhscrawl) · [MCP](https://github.com/submato/apiserver-xhs-mcp) |
+
 <a id="免费数据下载链接"></a>
 
 - 📦 **[全市场下载](https://level2.dataflowserver.org/?utm_source=github&utm_medium=repository&utm_campaign=level2_2026_q4&utm_content=ashare_l2_readme#free-downloads)**：2017 年至今，按月下载，部分月份免费。
